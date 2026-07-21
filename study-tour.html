@@ -1,0 +1,343 @@
+<title>游学团 · 幼苗学园</title>
+
+<style>
+  :root{
+    --paper:#E9E3D4;
+    --paper-raised:#F2ECDD;
+    --ink:#221D16;
+    --ink-soft:#5B5645;
+    --ink-faint:#8B8571;
+    --seal:#A3311F;
+    --seal-ink:#F1E9D6;
+    --jade:#3C5C46;
+    --gold:#9C7C34;
+    --line:#C9C0A6;
+    --radius-stamp:3px 14px 4px 12px;
+    --font-serif:"Source Han Serif SC","Songti SC","Noto Serif SC","STSong","SimSun",serif;
+    --font-sans:"PingFang SC","Source Han Sans SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+  }
+
+  :root[data-theme="dark"]{
+    --paper:#171310; --paper-raised:#1E1913; --ink:#EAE1CB; --ink-soft:#B7AE95;
+    --ink-faint:#7C7563; --seal:#D9694E; --seal-ink:#221712; --jade:#7CA085;
+    --gold:#CDA85B; --line:#3A3226;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --paper:#171310; --paper-raised:#1E1913; --ink:#EAE1CB; --ink-soft:#B7AE95;
+      --ink-faint:#7C7563; --seal:#D9694E; --seal-ink:#221712; --jade:#7CA085;
+      --gold:#CDA85B; --line:#3A3226;
+    }
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:var(--font-sans);line-height:1.7;position:relative;
+    -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:1200;
+    opacity:.05;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  :root[data-theme="dark"] body::before{ mix-blend-mode:overlay; opacity:.08; }
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) body::before{ mix-blend-mode:overlay; opacity:.08; } }
+
+  img{max-width:100%;display:block;}
+  a{color:inherit;}
+  .wrap{max-width:1120px;margin:0 auto;padding-inline:clamp(20px,4vw,48px);}
+
+  h1,h2,h3{font-family:var(--font-serif);font-weight:600;margin:0;text-wrap:balance;letter-spacing:.01em;}
+
+  .eyebrow{
+    font-family:var(--font-sans);font-size:11.5px;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--jade);font-weight:600;
+  }
+
+  .brush{
+    display:inline-block;width:56px;height:9px;background:var(--jade);
+    border-radius:2px 10px 4px 12px/6px 3px 8px 2px;transform:rotate(-1.2deg);margin-top:10px;
+  }
+
+  /* header */
+  header{
+    position:sticky;top:0;z-index:100;
+    background:color-mix(in srgb, var(--paper) 88%, transparent);
+    backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;padding-block:14px;gap:16px;}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;}
+  .brand svg{width:28px;height:28px;flex:none;}
+  .brand-text{font-family:var(--font-serif);font-weight:700;font-size:17px;letter-spacing:.02em;}
+  .brand-text small{display:block;font-family:var(--font-sans);font-weight:500;font-size:10px;letter-spacing:.1em;color:var(--ink-faint);text-transform:uppercase;margin-top:1px;}
+  .back-link{
+    display:inline-flex;align-items:center;gap:6px;font-size:13.5px;color:var(--ink-soft);
+    text-decoration:none;border:1px solid var(--line);padding:8px 14px;
+    border-radius:2px 10px 2px 10px;transition:border-color .2s ease, color .2s ease;
+    white-space:nowrap;
+  }
+  .back-link:hover{border-color:var(--seal);color:var(--seal);}
+
+  .cta{
+    display:inline-flex;align-items:center;gap:8px;background:var(--seal);color:var(--seal-ink);
+    font-size:14px;font-weight:600;letter-spacing:.02em;padding:12px 24px;text-decoration:none;
+    border-radius:2px 10px 2px 10px;box-shadow:0 1px 0 var(--line);
+    transition:transform .18s ease, box-shadow .18s ease;border:none;font:inherit;cursor:pointer;
+  }
+  .cta:hover{transform:translateY(-1px);box-shadow:0 6px 14px -6px rgba(0,0,0,.35);}
+  a:focus-visible, button:focus-visible{outline:2px solid var(--jade);outline-offset:3px;}
+
+  /* hero */
+  .hero{position:relative;overflow:hidden;padding-block:clamp(56px,9vw,104px) clamp(48px,7vw,80px);border-bottom:1px solid var(--line);}
+  .hero-glow{
+    position:absolute;inset:-20% -10%;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(40% 34% at 82% 12%, color-mix(in srgb, var(--jade) 24%, transparent), transparent 70%),
+      radial-gradient(30% 28% at 8% 82%, color-mix(in srgb, var(--seal) 18%, transparent), transparent 70%);
+    animation:drift 24s ease-in-out infinite alternate;
+  }
+  @keyframes drift{
+    from{transform:translate3d(0,0,0) scale(1);}
+    to{transform:translate3d(-2%,2%,0) scale(1.06);}
+  }
+  .hero-inner{position:relative;z-index:1;max-width:780px;}
+  .hero h1{font-size:clamp(32px,5vw,52px);line-height:1.2;margin-top:14px;}
+  .hero h1 em{font-style:normal;color:var(--jade);}
+  .hero .sub-en{font-size:14.5px;color:var(--ink-soft);margin-top:10px;letter-spacing:.03em;}
+  .hero p.lead{margin-top:22px;font-size:16px;color:var(--ink-soft);max-width:60ch;}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px;}
+  .ghost-btn{
+    display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);color:var(--ink);
+    padding:11px 22px;text-decoration:none;font-size:14px;font-weight:600;
+    border-radius:2px 10px 2px 10px;transition:border-color .2s ease, color .2s ease;
+  }
+  .ghost-btn:hover{border-color:var(--jade);color:var(--jade);}
+
+  section{padding-block:clamp(48px,7vw,84px);border-top:1px solid var(--line);}
+  section:first-of-type{border-top:none;}
+  .section-head{max-width:640px;margin-bottom:36px;}
+  .section-head h2{font-size:clamp(24px,3.2vw,32px);margin-top:10px;}
+  .section-head p{color:var(--ink-soft);margin-top:12px;font-size:15px;max-width:58ch;}
+
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in-view{opacity:1;transform:translateY(0);}
+
+  /* facts */
+  .facts-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);}
+  .fact-card{background:var(--paper);padding:26px 24px;}
+  .fact-card .k{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--jade);font-weight:700;}
+  .fact-card .v{font-family:var(--font-serif);font-size:21px;margin-top:10px;line-height:1.35;}
+  .fact-card .v small{display:block;font-family:var(--font-sans);font-size:12.5px;color:var(--ink-soft);font-weight:400;margin-top:4px;}
+  @media (max-width:820px){.facts-grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:540px){.facts-grid{grid-template-columns:1fr;}}
+  .next-term-note{
+    margin-top:18px;font-size:13px;color:var(--ink-faint);
+    border-left:2px solid var(--line);padding-left:12px;
+  }
+
+  /* why */
+  .why-wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;}
+  .why-copy p{color:var(--ink-soft);font-size:15px;margin-top:14px;}
+  .why-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line);}
+  .why-list li{
+    padding:16px 0;border-bottom:1px solid var(--line);
+    display:flex;gap:14px;font-size:14.5px;color:var(--ink-soft);
+  }
+  .why-list .mark{
+    flex:none;width:34px;height:34px;border-radius:var(--radius-stamp);
+    background:var(--jade);color:var(--seal-ink);display:flex;align-items:center;justify-content:center;
+    font-family:var(--font-serif);font-weight:700;font-size:14px;transform:rotate(-4deg);
+  }
+  @media (max-width:820px){.why-wrap{grid-template-columns:1fr;}}
+
+  /* coordinator */
+  .coordinator{
+    border:1px solid var(--line);background:var(--paper-raised);padding:30px;
+    display:flex;gap:20px;align-items:flex-start;
+  }
+  .seal{
+    flex:none;width:56px;height:56px;background:var(--seal);color:var(--seal-ink);
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--font-serif);font-size:20px;font-weight:700;
+    border-radius:var(--radius-stamp);transform:rotate(-5deg);
+    box-shadow:0 2px 0 rgba(0,0,0,.12);
+  }
+  .coordinator h3{font-size:17px;}
+  .coordinator .role{font-size:12.5px;color:var(--jade);font-weight:700;margin-top:2px;}
+  .coordinator p{font-size:14px;color:var(--ink-soft);margin-top:10px;}
+  .contact-line{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:16px;font-size:14px;}
+  .contact-line span{color:var(--ink-faint);font-size:11px;letter-spacing:.06em;text-transform:uppercase;margin-right:6px;}
+
+  /* CTA band */
+  .cta-band{
+    text-align:center;border:1px solid var(--line);background:var(--paper-raised);
+    padding:clamp(36px,6vw,56px) 24px;
+  }
+  .cta-band h2{font-size:clamp(22px,3vw,30px);}
+  .cta-band p{color:var(--ink-soft);margin-top:12px;font-size:15px;}
+  .cta-band .hero-ctas{justify-content:center;margin-top:26px;}
+
+  footer{border-top:1px solid var(--line);padding-block:32px;}
+  .foot-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--ink-faint);}
+</style>
+
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="index.html">
+      <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M24 44V22" stroke="var(--jade)" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M24 26C24 14 14 12 8 13C8 23 16 27 24 26Z" fill="var(--jade)"/>
+        <path d="M24 22C24 11 34 9 40 10C40 20 32 24 24 22Z" fill="var(--seal)"/>
+      </svg>
+      <span class="brand-text">幼苗学园<small>Elite Tuition Chinese</small></span>
+    </a>
+    <a class="back-link" href="index.html">← 返回主站 Main Site</a>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="wrap hero-inner">
+      <p class="eyebrow">Study Tour</p>
+      <h1>游学<em>团</em></h1>
+      <p class="sub-en">Study Tours — where language steps off the page</p>
+      <p class="lead">读万卷书，行万里路。幼苗学园不定期在学校假期组织游学团，带孩子走出课堂，到中国不同的城市走走看看，亲身感受华文背后鲜活的历史与生活。目的地、日期与行程因学期而异，并非每年固定前往同一地点，每期团期确认后会另行公布详情。</p>
+      <div class="hero-ctas">
+        <a class="cta" href="#enquire">立即咨询 Enquire Now</a>
+        <a class="ghost-btn" href="#facts">查看本期团期</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FACTS -->
+  <section id="facts">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">本期团期 · Current Term</p>
+        <h2>2026 年 6 月 · 南京游学团<span class="brush" aria-hidden="true"></span></h2>
+        <p>以下是本学期确认开放报名的团期资料。下一期游学团的目的地与安排将于确认后另行公布，请留意学园通知或直接向朱老师咨询。</p>
+      </div>
+      <div class="facts-grid reveal">
+        <div class="fact-card">
+          <div class="k">日期 Dates</div>
+          <div class="v">6 月 1 日 – 6 月 8 日<small>共 8 天 · 2026 年六月学校假期</small></div>
+        </div>
+        <div class="fact-card">
+          <div class="k">对象 Eligibility</div>
+          <div class="v">小学一至五年级<small>Primary 1 – Primary 5 students</small></div>
+        </div>
+        <div class="fact-card">
+          <div class="k">费用 Fee</div>
+          <div class="v">SGD $1,000 / 人<small>含 8 天食宿，机票另计</small></div>
+        </div>
+        <div class="fact-card">
+          <div class="k">机票 Flights</div>
+          <div class="v">可代订或自行购买<small>往返或单程均可，价格视订票当日官网票价，不另收费</small></div>
+        </div>
+        <div class="fact-card">
+          <div class="k">家长陪同 Escort</div>
+          <div class="v">四年级以上可独立参加<small>P4 及以上学生无需家长陪同</small></div>
+        </div>
+        <div class="fact-card">
+          <div class="k">名额 Group Size</div>
+          <div class="v">小班随团<small>由学园老师全程带队照看</small></div>
+        </div>
+      </div>
+      <p class="next-term-note reveal">下一期团期尚未公布 · Next term's destination and dates to be announced</p>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section id="why">
+    <div class="wrap why-wrap">
+      <div class="why-copy reveal">
+        <p class="eyebrow">Why Go</p>
+        <h2>为什么带孩子出发<span class="brush" aria-hidden="true"></span></h2>
+        <p>课堂里的古诗词与文章，一旦被孩子亲眼看见、亲耳听见，就会从需要背诵的知识，变成愿意主动谈起的记忆。游学的意义，不在走了多远，而在孩子对华文多了几分亲近。</p>
+        <p>行程由朱老师亲自带队统筹，与幼苗学园的授课团队保持联系，确保孩子在旅途中的学习与生活都有照应。</p>
+      </div>
+      <ul class="why-list reveal">
+        <li><span class="mark">语</span>把课堂所学的语言，放回真实的生活场景里使用</li>
+        <li><span class="mark">境</span>在陌生环境中练习独立生活、与同伴协作</li>
+        <li><span class="mark">情</span>建立对中华文化更具体、更亲切的情感联结</li>
+        <li><span class="mark">伴</span>与同校同学结伴同行，共同度过八天成长时光</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- COORDINATOR / CONTACT -->
+  <section id="enquire">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Enquiries</p>
+        <h2>报名与咨询<span class="brush" aria-hidden="true"></span></h2>
+      </div>
+      <div class="coordinator reveal">
+        <div class="seal">朱</div>
+        <div>
+          <h3>朱老师</h3>
+          <div class="role">游学团统筹 · 硬笔书法教师</div>
+          <p>负责历期游学团的行程统筹与家长联系。若想了解本期南京团详情，或想知道下一期团期的安排，欢迎透过 WhatsApp 或微信直接咨询。</p>
+          <div class="contact-line">
+            <div><span>WhatsApp</span>8112 4622</div>
+            <div><span>微信 WeChat</span>znmsuibian</div>
+            <div><span>Email</span>elitetuition@yahoo.com</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BAND -->
+  <section>
+    <div class="wrap">
+      <div class="cta-band reveal">
+        <p class="eyebrow">Ready to Join</p>
+        <h2>为孩子留一个本期团期的名额</h2>
+        <p>名额有限，建议尽早联系朱老师确认本期行程，或询问下一期团期的最新安排。</p>
+        <div class="hero-ctas">
+          <a class="cta" href="https://wa.me/6581124622" target="_blank" rel="noopener noreferrer">WhatsApp 咨询朱老师</a>
+          <a class="ghost-btn" href="index.html">返回幼苗学园主站</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <span>© 2026 幼苗学园 Elite Tuition Chinese Language Centre</span>
+    <span>网站设计概念稿 · Design concept, not the live site</span>
+  </div>
+</footer>
+
+<script>
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if('IntersectionObserver' in window && !reduceMotion){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          e.target.classList.add('in-view');
+          io.unobserve(e.target);
+        }
+      });
+    }, {threshold:0.12, rootMargin:'0px 0px -40px 0px'});
+    document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in-view'); });
+  }
+</script>
+</body>

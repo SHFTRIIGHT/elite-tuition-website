@@ -1,0 +1,777 @@
+<title>幼苗学园 · Elite Tuition Chinese</title>
+
+<style>
+  :root{
+    --paper:#E9E3D4;
+    --paper-raised:#F2ECDD;
+    --ink:#221D16;
+    --ink-soft:#5B5645;
+    --ink-faint:#8B8571;
+    --seal:#A3311F;
+    --seal-ink:#F1E9D6;
+    --jade:#3C5C46;
+    --gold:#9C7C34;
+    --line:#C9C0A6;
+    --radius-stamp:3px 14px 4px 12px;
+    --font-serif:"Source Han Serif SC","Songti SC","Noto Serif SC","STSong","SimSun",serif;
+    --font-sans:"PingFang SC","Source Han Sans SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+  }
+
+  :root[data-theme="dark"]{
+    --paper:#171310;
+    --paper-raised:#1E1913;
+    --ink:#EAE1CB;
+    --ink-soft:#B7AE95;
+    --ink-faint:#7C7563;
+    --seal:#D9694E;
+    --seal-ink:#221712;
+    --jade:#7CA085;
+    --gold:#CDA85B;
+    --line:#3A3226;
+  }
+
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --paper:#171310;
+      --paper-raised:#1E1913;
+      --ink:#EAE1CB;
+      --ink-soft:#B7AE95;
+      --ink-faint:#7C7563;
+      --seal:#D9694E;
+      --seal-ink:#221712;
+      --jade:#7CA085;
+      --gold:#CDA85B;
+      --line:#3A3226;
+    }
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--font-sans);
+    line-height:1.7;
+    position:relative;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:1200;
+    opacity:.05;
+    mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  :root[data-theme="dark"] body::before{ mix-blend-mode:overlay; opacity:.08; }
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) body::before{ mix-blend-mode:overlay; opacity:.08; } }
+
+  img{max-width:100%;display:block;}
+  a{color:inherit;}
+  .wrap{max-width:1120px;margin:0 auto;padding-inline:clamp(20px,4vw,48px);}
+
+  h1,h2,h3{
+    font-family:var(--font-serif);
+    font-weight:600;
+    margin:0;
+    text-wrap:balance;
+    letter-spacing:.01em;
+  }
+
+  .eyebrow{
+    font-family:var(--font-sans);
+    font-size:11.5px;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--seal);
+    font-weight:600;
+  }
+
+  .brush{
+    display:inline-block;
+    width:56px;height:9px;
+    background:var(--seal);
+    border-radius:2px 10px 4px 12px/6px 3px 8px 2px;
+    transform:rotate(-1.2deg);
+    margin-top:10px;
+  }
+  .brush.jade{background:var(--jade);}
+  .center .brush{margin-inline:auto;}
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky;top:0;z-index:100;
+    background:color-mix(in srgb, var(--paper) 88%, transparent);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding-block:14px;
+  }
+  .brand{
+    display:flex;align-items:center;gap:10px;
+    text-decoration:none;
+  }
+  .brand svg{width:30px;height:30px;flex:none;}
+  .brand-text{font-family:var(--font-serif);font-weight:700;font-size:19px;letter-spacing:.02em;}
+  .brand-text small{display:block;font-family:var(--font-sans);font-weight:500;font-size:10px;letter-spacing:.12em;color:var(--ink-faint);text-transform:uppercase;margin-top:1px;}
+
+  nav.links{display:flex;align-items:center;gap:28px;}
+  nav.links a{
+    font-size:14.5px;text-decoration:none;color:var(--ink-soft);
+    position:relative;padding-block:4px;
+    transition:color .2s ease;
+  }
+  nav.links a:hover, nav.links a:focus-visible{color:var(--seal);}
+  nav.links a::after{
+    content:"";position:absolute;left:0;right:0;bottom:-2px;height:1.5px;
+    background:var(--seal);transform:scaleX(0);transform-origin:left;
+    transition:transform .25s ease;
+  }
+  nav.links a:hover::after, nav.links a:focus-visible::after{transform:scaleX(1);}
+
+  .cta{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--seal);color:var(--seal-ink);
+    font-size:14px;font-weight:600;letter-spacing:.02em;
+    padding:10px 20px;text-decoration:none;
+    border-radius:2px 10px 2px 10px;
+    box-shadow:0 1px 0 var(--line);
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .cta:hover{transform:translateY(-1px);box-shadow:0 6px 14px -6px rgba(0,0,0,.35);}
+  .cta:focus-visible, a:focus-visible, button:focus-visible{outline:2px solid var(--jade);outline-offset:3px;}
+
+  .menu-toggle{display:none;background:none;border:1px solid var(--line);border-radius:4px;padding:8px 10px;color:var(--ink);}
+
+  @media (max-width:860px){
+    nav.links{
+      position:absolute;top:100%;left:0;right:0;
+      flex-direction:column;align-items:flex-start;gap:0;
+      background:var(--paper);border-bottom:1px solid var(--line);
+      padding:8px clamp(20px,4vw,48px) 18px;
+      display:none;
+    }
+    nav.links.open{display:flex;}
+    nav.links a{width:100%;padding-block:11px;border-bottom:1px dashed var(--line);}
+    .menu-toggle{display:inline-flex;}
+    .nav .cta{display:none;}
+  }
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;overflow:hidden;padding-block:clamp(64px,10vw,120px) clamp(56px,8vw,96px);}
+  .hero-glow{
+    position:absolute;inset:-20% -10%;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(38% 32% at 78% 18%, color-mix(in srgb, var(--seal) 20%, transparent), transparent 70%),
+      radial-gradient(32% 30% at 12% 78%, color-mix(in srgb, var(--jade) 22%, transparent), transparent 70%);
+    animation:drift 22s ease-in-out infinite alternate;
+  }
+  @keyframes drift{
+    from{transform:translate3d(0,0,0) scale(1);}
+    to{transform:translate3d(-2%,2%,0) scale(1.06);}
+  }
+  .hero-inner{position:relative;z-index:1;max-width:760px;}
+  .hero h1{font-size:clamp(34px,5.4vw,58px);line-height:1.22;margin-top:14px;}
+  .hero h1 em{font-style:normal;color:var(--seal);}
+  .hero .sub-en{font-family:var(--font-sans);font-size:15px;color:var(--ink-soft);margin-top:10px;letter-spacing:.03em;}
+  .hero p.lead{margin-top:22px;font-size:16.5px;color:var(--ink-soft);max-width:62ch;}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px;}
+  .ghost-btn{
+    display:inline-flex;align-items:center;gap:8px;
+    border:1px solid var(--line);color:var(--ink);
+    padding:10px 20px;text-decoration:none;font-size:14px;font-weight:600;
+    border-radius:2px 10px 2px 10px;transition:border-color .2s ease, color .2s ease;
+  }
+  .ghost-btn:hover{border-color:var(--seal);color:var(--seal);}
+
+  .stat-row{
+    margin-top:56px;
+    display:grid;grid-template-columns:repeat(4,1fr);
+    border-top:1px solid var(--line);
+  }
+  .stat{padding:20px 18px 4px 0;border-right:1px solid var(--line);}
+  .stat:last-child{border-right:none;}
+  .stat .num{font-family:var(--font-serif);font-size:clamp(26px,3.4vw,36px);font-variant-numeric:tabular-nums;color:var(--seal);}
+  .stat .lbl{font-size:12.5px;color:var(--ink-soft);margin-top:4px;}
+  @media (max-width:700px){
+    .stat-row{grid-template-columns:repeat(2,1fr);}
+    .stat{padding-right:14px;}
+  }
+
+  /* ---------- generic sections ---------- */
+  section{padding-block:clamp(56px,8vw,96px);border-top:1px solid var(--line);}
+  .section-head{max-width:640px;margin-bottom:44px;}
+  .section-head h2{font-size:clamp(26px,3.6vw,36px);margin-top:12px;}
+  .section-head p{color:var(--ink-soft);margin-top:14px;font-size:15.5px;max-width:58ch;}
+
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in-view{opacity:1;transform:translateY(0);}
+
+  /* pillars */
+  .pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);}
+  .pillar{background:var(--paper);padding:28px 24px;}
+  .pillar .idx{font-family:var(--font-serif);font-size:13px;color:var(--gold);letter-spacing:.08em;}
+  .pillar h3{font-size:18px;margin-top:10px;}
+  .pillar p{font-size:14px;color:var(--ink-soft);margin-top:10px;}
+  @media (max-width:900px){.pillars{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:560px){.pillars{grid-template-columns:1fr;}}
+
+  /* programmes */
+  .prog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .prog-card{
+    background:var(--paper-raised);border:1px solid var(--line);
+    padding:26px 24px;position:relative;
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .prog-card:hover{transform:translateY(-3px);box-shadow:0 14px 30px -18px rgba(0,0,0,.4);}
+  .prog-card .tag{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--jade);font-weight:700;}
+  .prog-card h3{font-size:19px;margin-top:8px;}
+  .prog-card .sub{font-size:12.5px;color:var(--ink-faint);margin-top:2px;}
+  .prog-card p{font-size:14px;color:var(--ink-soft);margin-top:12px;}
+  @media (max-width:900px){.prog-grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:600px){.prog-grid{grid-template-columns:1fr;}}
+
+  .schedule{margin-top:48px;}
+  .schedule h3{font-size:16px;margin-bottom:14px;}
+  .table-scroll{overflow-x:auto;border:1px solid var(--line);}
+  table{border-collapse:collapse;width:100%;min-width:560px;font-size:14px;}
+  th,td{text-align:left;padding:11px 16px;border-bottom:1px solid var(--line);white-space:nowrap;}
+  thead th{font-family:var(--font-sans);font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);background:var(--paper-raised);}
+  tbody tr:last-child td{border-bottom:none;}
+  tbody tr:hover{background:color-mix(in srgb, var(--jade) 7%, transparent);}
+
+  /* founders */
+  .people{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:28px;}
+  .person{border:1px solid var(--line);background:var(--paper-raised);padding:26px;}
+  .person-top{display:flex;align-items:flex-start;gap:16px;}
+  .seal{
+    flex:none;width:56px;height:56px;background:var(--seal);color:var(--seal-ink);
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--font-serif);font-size:20px;font-weight:700;
+    border-radius:var(--radius-stamp);transform:rotate(-5deg);
+    box-shadow:0 2px 0 rgba(0,0,0,.12);
+  }
+  .person h3{font-size:18px;}
+  .person .role{font-size:12.5px;color:var(--jade);font-weight:700;letter-spacing:.03em;margin-top:2px;}
+  .person ul{margin:16px 0 0;padding-left:18px;font-size:13.8px;color:var(--ink-soft);}
+  .person li{margin-top:8px;}
+  @media (max-width:900px){.people{grid-template-columns:1fr;}}
+
+  /* results */
+  .results-wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:start;}
+  .results-copy p{color:var(--ink-soft);font-size:15px;margin-top:14px;}
+  .results-copy p strong{color:var(--ink);}
+  .award-list{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-direction:column;gap:14px;}
+  .award-list li{
+    display:flex;gap:14px;align-items:flex-start;
+    padding-bottom:14px;border-bottom:1px dashed var(--line);
+    font-size:14px;color:var(--ink-soft);
+  }
+  .award-list li:last-child{border-bottom:none;padding-bottom:0;}
+  .award-list .mark{color:var(--seal);font-family:var(--font-serif);font-weight:700;flex:none;}
+  .results-side{border:1px solid var(--line);background:var(--paper-raised);padding:28px;}
+  .results-side .big{font-family:var(--font-serif);font-size:48px;color:var(--seal);font-variant-numeric:tabular-nums;line-height:1;}
+  .results-side .big-lbl{margin-top:8px;font-size:14px;color:var(--ink-soft);}
+  .results-side hr{border:none;border-top:1px dashed var(--line);margin:22px 0;}
+  .side-note-title{font-family:var(--font-serif);font-size:19px;font-weight:600;color:var(--seal);}
+  .side-note-text{margin-top:10px;font-size:14px;color:var(--ink-soft);}
+  .text-link{
+    display:inline-flex;margin-top:16px;font-size:13.5px;font-weight:600;
+    color:var(--seal);text-decoration:none;border-bottom:1px solid color-mix(in srgb, var(--seal) 40%, transparent);
+    padding-bottom:1px;transition:border-color .2s ease;
+  }
+  .text-link:hover{border-color:var(--seal);}
+  @media (max-width:860px){.results-wrap{grid-template-columns:1fr;}}
+
+  /* study tour teaser */
+  .tour-teaser{
+    display:flex;align-items:center;justify-content:space-between;gap:32px;
+    border:1px solid var(--line);background:var(--paper-raised);padding:34px;
+  }
+  .tour-teaser h2{font-size:24px;}
+  .tour-teaser p{color:var(--ink-soft);font-size:14.5px;margin-top:12px;max-width:56ch;}
+  .tour-teaser .cta{flex:none;}
+  @media (max-width:760px){.tour-teaser{flex-direction:column;align-items:flex-start;}}
+
+  /* registration */
+  .reg-wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:48px;}
+  .reg-copy p{color:var(--ink-soft);font-size:15px;margin-top:14px;}
+  .reg-steps{list-style:none;margin:26px 0 0;padding:0;counter-reset:step;}
+  .reg-steps li{
+    counter-increment:step;
+    display:flex;gap:14px;font-size:14px;color:var(--ink-soft);
+    padding:12px 0;border-top:1px solid var(--line);
+  }
+  .reg-steps li::before{
+    content:counter(step);
+    font-family:var(--font-serif);color:var(--seal);font-weight:700;
+    flex:none;width:22px;
+  }
+  .form-card{border:1px solid var(--line);background:var(--paper-raised);padding:30px;}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px;}
+  .field{display:flex;flex-direction:column;gap:6px;}
+  .field.full{grid-column:1 / -1;}
+  .field label{font-size:12px;color:var(--ink-soft);letter-spacing:.02em;}
+  .field input, .field select, .field textarea{
+    font:inherit;font-size:14px;background:var(--paper);color:var(--ink);
+    border:1px solid var(--line);padding:10px 12px;border-radius:2px;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus{border-color:var(--seal);outline:none;}
+  .checkbox-group{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;}
+  .chip{
+    display:flex;align-items:center;gap:9px;
+    border:1px solid var(--line);padding:9px 12px;
+    font-size:13px;color:var(--ink-soft);cursor:pointer;border-radius:2px;
+    transition:border-color .15s ease, color .15s ease, background-color .15s ease;
+  }
+  .chip input{accent-color:var(--seal);width:15px;height:15px;flex:none;}
+  .chip:has(input:checked){
+    border-color:var(--seal);color:var(--ink);
+    background:color-mix(in srgb, var(--seal) 8%, transparent);
+  }
+  .chip:hover{border-color:var(--jade);}
+  @media (max-width:560px){.checkbox-group{grid-template-columns:1fr;}}
+  .form-card .cta{margin-top:22px;width:100%;justify-content:center;border:none;font:inherit;cursor:pointer;}
+  .form-note{margin-top:14px;font-size:12px;color:var(--ink-faint);}
+  @media (max-width:860px){.reg-wrap{grid-template-columns:1fr;}.form-grid{grid-template-columns:1fr;}}
+
+  /* contact + footer */
+  .contact-wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;}
+  .contact-card{border:1px solid var(--line);background:var(--paper-raised);padding:30px;}
+  .contact-card dl{margin:18px 0 0;display:grid;grid-template-columns:auto 1fr;gap:10px 18px;font-size:14.5px;}
+  .contact-card dt{color:var(--ink-faint);font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding-top:2px;}
+  .contact-card dd{margin:0;}
+  @media (max-width:760px){.contact-wrap{grid-template-columns:1fr;}}
+
+  #contact{padding-bottom:clamp(28px,4vw,44px);}
+
+  footer{border-top:1px solid var(--line);padding-block:22px;}
+  .foot-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--ink-faint);}
+</style>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M24 44V22" stroke="var(--jade)" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M24 26C24 14 14 12 8 13C8 23 16 27 24 26Z" fill="var(--jade)"/>
+        <path d="M24 22C24 11 34 9 40 10C40 20 32 24 24 22Z" fill="var(--seal)"/>
+      </svg>
+      <span class="brand-text">幼苗学园<small>Elite Tuition Chinese</small></span>
+    </a>
+    <nav class="links" id="navLinks">
+      <a href="#top">首页</a>
+      <a href="#programmes">课程</a>
+      <a href="#about">师资</a>
+      <a href="#results">成果</a>
+      <a href="study-tour.html">游学</a>
+      <a href="#contact">联系我们</a>
+    </nav>
+    <a class="cta" href="#registration">网上报名</a>
+    <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navLinks" aria-label="打开菜单">☰</button>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero" id="top" style="border-top:none;">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="wrap hero-inner">
+      <p class="eyebrow">识字 · 阅读 · 写作 · 硬笔书法</p>
+      <h1>欢迎加入<em>幼苗学园</em></h1>
+      <p class="sub-en">Welcome to Elite Tuition — a home for young readers and writers of Chinese</p>
+      <p class="lead">由参与教育部华文课本编写、国家考评局命题的资深华文专家创办，独家读写课程由专家亲自设计与授课；老师均来自政府小学，教学经验丰富。课堂不刷题，启发互动、气氛活跃 —— 以阅读带动写作，以古诗词滋养文化底蕴，让孩子在科学而快乐的学习中，养成终身受用的自主学习能力。</p>
+      <div class="hero-ctas">
+        <a class="cta" href="#registration">网上报名 Register Now</a>
+        <a class="ghost-btn" href="#programmes">浏览课程 View Programmes</a>
+      </div>
+      <div class="stat-row">
+        <div class="stat"><div class="num">8</div><div class="lbl">年潜心耕耘<br>Years of dedicated teaching</div></div>
+        <div class="stat"><div class="num">3/3</div><div class="lbl">届毕业生 PSLE 成绩优异<br>Cohorts, all excellent PSLE results</div></div>
+        <div class="stat"><div class="num">60+</div><div class="lbl">篇必背古诗词<br>Classical poems woven into the syllabus</div></div>
+        <div class="stat"><div class="num">2×</div><div class="lbl">识字量领先课本<br>Vocabulary pace vs. school textbook</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHILOSOPHY / PILLARS -->
+  <section id="philosophy">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">教学理念</p>
+        <h2>课程特点<span class="brush" aria-hidden="true"></span></h2>
+        <p>八年时间打磨出的一套教学方法，兼顾科学的识字节奏、深厚的文化滋养，与孩子真正喜欢的课堂节奏。</p>
+      </div>
+      <div class="pillars reveal">
+        <div class="pillar">
+          <div class="idx">01 · 科学性</div>
+          <h3>集中识字，快速阅读</h3>
+          <p>识字量为学校课本的两倍，小二即可阅读无拼音书籍；小三起转向写作，课堂电脑写作、老师即时批改，让孩子在成就感中稳步提高。</p>
+        </div>
+        <div class="pillar">
+          <div class="idx">02 · 文化性</div>
+          <h3>古诗词浸润</h3>
+          <p>课程融入六十余首古诗词，从五言绝句到苏轼《水调歌头》、北朝民歌《木兰辞》；小五起接触文言文，衔接中学华文文学课程。</p>
+        </div>
+        <div class="pillar">
+          <div class="idx">03 · 趣味性</div>
+          <h3>寓教于乐</h3>
+          <p>每堂课末十分钟安排识字游戏、猜字谜、变字魔术、成语接龙等互动环节，是孩子们每周最期待的十分钟。</p>
+        </div>
+        <div class="pillar">
+          <div class="idx">04 · 紧扣课本</div>
+          <h3>与学校课程同步</h3>
+          <p>内容延展自课本又高于课本，配合同步听写与复习，并搭配《同步优化训练》课外练习册，学校与课外双线并进。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROGRAMMES -->
+  <section id="programmes">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Programmes</p>
+        <h2>我们的课程<span class="brush" aria-hidden="true"></span></h2>
+        <p>从幼小衔接到小六会考，从阅读写作到硬笔书法，按年级与程度设置的完整华文学习路径。</p>
+      </div>
+
+      <div class="prog-grid reveal">
+        <div class="prog-card">
+          <div class="tag">Bridging · K2</div>
+          <h3>幼小衔接班</h3>
+          <div class="sub">K2</div>
+          <p>为升上小一做准备，从认字兴趣入手，建立良好的学习节奏与课堂习惯。</p>
+        </div>
+        <div class="prog-card">
+          <div class="tag">Advanced · P1–P5</div>
+          <h3>高级华文班</h3>
+          <div class="sub">小一至小五</div>
+          <p>面向新移民家庭子女与国际学校学生，打好阅读写作基础，培养自主学习、终身受用的能力。少数热爱华文的本地小一小二学生亦可报读。</p>
+        </div>
+        <div class="prog-card">
+          <div class="tag">Regular · P1–P5</div>
+          <h3>普通华文班</h3>
+          <div class="sub">主要面向本地学生</div>
+          <p>用科学的方法帮助孩子快乐学习华文，在学校考试与 PSLE 中取得优异成绩。</p>
+        </div>
+        <div class="prog-card">
+          <div class="tag">Intensive · P5</div>
+          <h3>五年级阅读理解写作强化班</h3>
+          <div class="sub">小五</div>
+          <p>针对小五阅读理解与写作难度骤升的衔接期，循序渐进帮助学生平稳适应新节奏。</p>
+        </div>
+        <div class="prog-card">
+          <div class="tag">PSLE Prep · P6</div>
+          <h3>六年级备考班</h3>
+          <div class="sub">普通 / 高级华文</div>
+          <p>依据教育部考纲，全面复习口试、听力、写作与试卷二，助孩子从容自信迎考。</p>
+        </div>
+        <div class="prog-card">
+          <div class="tag">Calligraphy</div>
+          <h3>硬笔书法班</h3>
+          <div class="sub">每周一次 · 共20堂课</div>
+          <p>从坐姿握笔开始，讲解笔画笔顺与字体结构，帮助学生写出工整美观的华文字。</p>
+        </div>
+      </div>
+
+      <div class="schedule reveal">
+        <h3>上课时间参考 Class Schedule</h3>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th>班级</th><th>年级</th><th>上课时间</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>K2 幼小衔接班</td><td>K2</td><td>星期日 13:30–15:30</td></tr>
+              <tr><td>小一高级华文</td><td>P1</td><td>星期日 16:00–18:00</td></tr>
+              <tr><td>小二高级华文</td><td>P2</td><td>星期六 16:00–18:00</td></tr>
+              <tr><td>小三高级华文</td><td>P3</td><td>星期六 13:30–15:30 / 星期日 16:00–18:00</td></tr>
+              <tr><td>小四高级华文 A / B / C</td><td>P4</td><td>星期日 09:30–11:30 / 13:30–15:30</td></tr>
+              <tr><td>小五高级华文 A / B</td><td>P5</td><td>星期六 09:30–11:30</td></tr>
+              <tr><td>小六备考班</td><td>P6</td><td>星期六 13:30–15:30</td></tr>
+              <tr><td>硬笔书法班</td><td>不限</td><td>星期日 12:30–14:00</td></tr>
+              <tr><td>华文美术创意班</td><td>不限</td><td>星期日 14:15–15:45</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT / TEACHERS -->
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">师资团队</p>
+        <h2>由考纲命题人亲自授课<span class="brush" aria-hidden="true"></span></h2>
+        <p>幼苗学园由一位深耕华文教育近半世纪的专家创办，如今携手两位经验丰富的老师，共同扩大学园规模。</p>
+      </div>
+      <div class="people reveal">
+        <div class="person">
+          <div class="person-top">
+            <div class="seal">刘</div>
+            <div>
+              <h3>刘晓梅老师</h3>
+              <div class="role">创办人 · 首席课程设计师</div>
+            </div>
+          </div>
+          <ul>
+            <li>近五十年华文教学经验；南京师范大学中文系学士，北京师范大学唐宋文学硕士</li>
+            <li>1999 年加入新加坡教育部课程规划与发展司（CPDD），参与中学高级华文课本编写，曾任《华文老师》主编</li>
+            <li>曾于政府中学任教高级华文与华文文学，连续七年受聘国家考评局，参与 A 水准华文试卷命题</li>
+            <li>2016 年提前退休后专注小学华文教学，独立编写识字、阅读、写作教程</li>
+          </ul>
+        </div>
+        <div class="person">
+          <div class="person-top">
+            <div class="seal">陆</div>
+            <div>
+              <h3>陆老师</h3>
+              <div class="role">华文教师</div>
+            </div>
+          </div>
+          <ul>
+            <li>来自中国上海，南洋理工大学教育学院中文系毕业，香港大学中文教育硕士</li>
+            <li>新加坡政府小学任教十余年，多年带毕业班，熟悉小六会考模式</li>
+            <li>参与高级华文以外的多个年级教学工作</li>
+          </ul>
+        </div>
+        <div class="person">
+          <div class="person-top">
+            <div class="seal">朱</div>
+            <div>
+              <h3>朱老师</h3>
+              <div class="role">书法教师 · 游学统筹</div>
+            </div>
+          </div>
+          <ul>
+            <li>自幼习书法，曾为中国南京书法家协会会员</li>
+            <li>新加坡南洋艺术学院本科毕业，多次于全国及国际书法比赛获奖</li>
+            <li>负责硬笔书法班教学，以及每年游学团的统筹安排</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="results">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Awards &amp; Results</p>
+        <h2>教学成果<span class="brush" aria-hidden="true"></span></h2>
+      </div>
+      <div class="results-wrap reveal">
+        <div class="results-copy">
+          <p><strong>课程开办八年以来</strong>，中高年级学生几乎都是班上华文表现最优秀的一群，多人获颁学校华文年级第一名。</p>
+          <p>已有<strong>三届毕业生</strong>参加小六会考，华文成绩<strong>全部优异</strong>——除两位女生入读莱佛士女中外，其余同学皆升入华文特选中学。</p>
+          <ul class="award-list">
+            <li><span class="mark">特</span>科思达孔子课堂（HSK Crestar）小学生国际华语水平大赛：中年级组团体特等奖</li>
+            <li><span class="mark">优</span>中年级组团体优胜奖；低年级组团体三等奖</li>
+            <li><span class="mark">个</span>多名学生获个人一等奖至优胜奖等奖项（赛事自 2020 年起因疫情暂停举办）</li>
+          </ul>
+        </div>
+        <div class="results-side">
+          <div class="big">100%</div>
+          <div class="big-lbl">三届毕业生 PSLE 华文成绩优异率</div>
+          <hr>
+          <div class="side-note-title">从识字到文采</div>
+          <p class="side-note-text">比成绩更能说明教学效果的，是孩子笔下的变化——经过几年扎实训练，学生的作文从遣词造句到篇章立意日渐成熟，写出流畅优美、情真意切的文字。</p>
+          <a class="text-link" href="#">查看历届优秀作文选《小荷》（2019–2025）→</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STUDY TOUR TEASER -->
+  <section id="study-tour">
+    <div class="wrap">
+      <div class="tour-teaser reveal">
+        <div>
+          <p class="eyebrow" style="color:var(--jade);">Study Tour</p>
+          <h2>游学团<span class="brush jade" aria-hidden="true"></span></h2>
+          <p>幼苗学园不定期在学校假期组织游学团，让孩子把课堂里的文字，变成异地街巷间真实的记忆。目的地与行程因学期而异，本期（2026年6月）前往南京，详情、费用与报名方式已整理在独立的游学团网站。</p>
+        </div>
+        <a class="cta" href="study-tour.html" style="background:var(--jade);">查看游学团详情 →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- REGISTRATION -->
+  <section id="registration">
+    <div class="wrap">
+      <div class="reg-wrap">
+        <div class="reg-copy reveal">
+          <p class="eyebrow">Registration</p>
+          <h2>线上报名<span class="brush" aria-hidden="true"></span></h2>
+          <p>填写以下资料，我们将在三个工作日内通过电邮与您联系。上课时间可能依报名情况略作调整。</p>
+          <ol class="reg-steps">
+            <li>填写学生与家长基本资料</li>
+            <li>选择课程与上课时段（可多选）</li>
+            <li>提交后等待电邮确认，约需三个工作日</li>
+          </ol>
+        </div>
+        <form class="form-card reveal" onsubmit="return false;">
+          <div class="form-grid">
+            <div class="field">
+              <label for="stuName">学生姓名 Student Name</label>
+              <input id="stuName" type="text" placeholder="请输入学生姓名">
+            </div>
+            <div class="field">
+              <label for="gender">性别 Gender</label>
+              <select id="gender">
+                <option value="">请选择</option>
+                <option>男 Male</option>
+                <option>女 Female</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="dob">出生日期 Birthday</label>
+              <input id="dob" type="date">
+            </div>
+            <div class="field">
+              <label for="grade">2026 年就读年级 Grade</label>
+              <select id="grade">
+                <option value="">请选择</option>
+                <option>K2</option><option>P1</option><option>P2</option>
+                <option>P3</option><option>P4</option><option>P5</option><option>P6</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="phone">手机号码 Contact</label>
+              <input id="phone" type="tel" placeholder="+65">
+            </div>
+            <div class="field">
+              <label for="wechat">微信号 WeChat ID</label>
+              <input id="wechat" type="text">
+            </div>
+            <div class="field full">
+              <label for="school">就读学校 School Name</label>
+              <input id="school" type="text">
+            </div>
+            <div class="field full">
+              <label for="email">电子邮箱 Email</label>
+              <input id="email" type="email">
+            </div>
+            <div class="field full">
+              <label for="programme">课程选择 Programme</label>
+              <select id="programme">
+                <option value="">请选择</option>
+                <option>高级华文班 Advanced (P1–P5)</option>
+                <option>普通华文班 Regular (P1–P5)</option>
+                <option>六年级备考班 PSLE Preparation (P6)</option>
+                <option>硬笔书法班 Chinese Calligraphy</option>
+                <option>幼小衔接 K2 Bridging</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label>上课时间 Time Slot（可多选）</label>
+              <div class="checkbox-group">
+                <label class="chip"><input type="checkbox" name="timeslot" value="k2">K2 幼小衔接班 · 周日 13:30–15:30</label>
+                <label class="chip"><input type="checkbox" name="timeslot" value="p1">小一高华 · 周日 16:00–18:00</label>
+                <label class="chip"><input type="checkbox" name="timeslot" value="p2">小二高华 · 周六 16:00–18:00</label>
+                <label class="chip"><input type="checkbox" name="timeslot" value="p3a">小三高华 · 周六 13:30–15:30</label>
+                <label class="chip"><input type="checkbox" name="timeslot" value="p3b">小三高华 · 周日 16:00–18:00</label>
+                <label class="chip"><input type="checkbox" name="timeslot" value="p4a">小四高华 A班 · 周日 09:30–11:30</label>
+                <label class="chip"><input type="checkbox" name="timeslot" value="p4b">小四高华 B班 · 周日 09:30–11:30</label>
+                <label class="chip"><input type="checkbox" name="timeslot" value="p4c">小四高华 C班 · 周日 13:30–15:30</label>
+                <label class="chip"><input type="checkbox" name="timeslot" value="p5a">小五高华 A班 · 周六 09:30–11:30</label>
+                <label class="chip"><input type="checkbox" name="timeslot" value="p5b">小五高华 B班 · 周六 09:30–11:30</label>
+                <label class="chip"><input type="checkbox" name="timeslot" value="p6">小六备考班 · 周六 13:30–15:30</label>
+                <label class="chip"><input type="checkbox" name="timeslot" value="calligraphy">硬笔书法班 · 周日 12:30–14:00</label>
+                <label class="chip"><input type="checkbox" name="timeslot" value="art">华文美术创意班 · 周日 14:15–15:45</label>
+              </div>
+            </div>
+            <div class="field full">
+              <label for="remarks">备注 Remarks</label>
+              <textarea id="remarks" rows="3"></textarea>
+            </div>
+          </div>
+          <button class="cta" type="submit">提交报名 Submit</button>
+          <p class="form-note">* 本页面为设计概念稿，实际报名系统需另行接入后端处理。We will contact you by email within 3 working days.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Contact</p>
+        <h2>联系我们<span class="brush" aria-hidden="true"></span></h2>
+      </div>
+      <div class="contact-wrap reveal">
+        <div class="contact-card">
+          <h3 style="font-size:16px;">咨询与报名</h3>
+          <dl>
+            <dt>地址</dt><dd>1187 Upper Serangoon Road #01-16<br>The Midtown, Singapore 533971</dd>
+            <dt>电邮</dt><dd>elitetuition@yahoo.com</dd>
+            <dt>朱老师</dt><dd>+65 8112 4622</dd>
+            <dt>陆老师</dt><dd>+65 9188 0352</dd>
+            <dt>上课</dt><dd>逢星期六、星期日</dd>
+            <dt>咨询时间</dt><dd>星期一至五 上午 9 时 – 下午 6 时</dd>
+          </dl>
+        </div>
+        <div class="contact-card">
+          <h3 style="font-size:16px;">校区位置</h3>
+          <p style="color:var(--ink-soft);font-size:14px;margin-top:10px;">The Midtown 位于实龙岗上段，邻近实龙岗地铁站，交通便利，适合周末往返上课。</p>
+          <div style="margin-top:18px;border:1px solid var(--line);padding:14px 16px;display:flex;align-items:center;gap:8px;color:var(--ink-faint);font-size:13px;background:var(--paper);">
+            地图位置 · Upper Serangoon Road
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <span>© 2026 幼苗学园 Elite Tuition Chinese Language Centre</span>
+    <span>网站设计概念稿 · Design concept, not the live site</span>
+  </div>
+</footer>
+
+<script>
+  var toggle = document.getElementById('menuToggle');
+  var links = document.getElementById('navLinks');
+  toggle.addEventListener('click', function(){
+    var open = links.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  links.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      links.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if('IntersectionObserver' in window && !reduceMotion){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          e.target.classList.add('in-view');
+          io.unobserve(e.target);
+        }
+      });
+    }, {threshold:0.12, rootMargin:'0px 0px -40px 0px'});
+    document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in-view'); });
+  }
+</script>
