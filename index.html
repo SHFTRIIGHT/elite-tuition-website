@@ -619,14 +619,14 @@
         <div class="reg-copy reveal">
           <p class="eyebrow">Registration</p>
           <h2>线上报名<span class="brush" aria-hidden="true"></span></h2>
-          <p>填写以下资料，我们将在三个工作日内通过电邮与您联系。上课时间可能依报名情况略作调整。</p>
+          <p>填写以下资料，点击提交后会自动打开 WhatsApp 并帮你整理好资料，确认无误后发送即可。上课时间可能依报名情况略作调整。</p>
           <ol class="reg-steps">
             <li>填写学生与家长基本资料</li>
             <li>选择课程与上课时段（可多选）</li>
-            <li>提交后等待电邮确认，约需三个工作日</li>
+            <li>提交后在 WhatsApp 确认信息，发送给学园</li>
           </ol>
         </div>
-        <form class="form-card reveal" onsubmit="return false;">
+        <form class="form-card reveal" id="registerForm">
           <div class="form-grid">
             <div class="field">
               <label for="stuName">学生姓名 Student Name</label>
@@ -703,7 +703,7 @@
             </div>
           </div>
           <button class="cta" type="submit">提交报名 Submit</button>
-          <p class="form-note">* 本页面为设计概念稿，实际报名系统需另行接入后端处理。We will contact you by email within 3 working days.</p>
+          <p class="form-note">* 提交后将打开 WhatsApp 并自动填入以上资料，请确认无误后点击发送给学园。</p>
         </form>
       </div>
     </div>
@@ -744,7 +744,7 @@
 <footer>
   <div class="wrap foot-inner">
     <span>© 2026 幼苗学园 Elite Tuition Chinese Language Centre</span>
-    <span>网站设计概念稿 · Design concept, not the live site</span>
+    <span>1187 Upper Serangoon Road #01-16, The Midtown, Singapore 533971</span>
   </div>
 </footer>
 
@@ -775,5 +775,34 @@
     document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
   } else {
     document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in-view'); });
+  }
+
+  var regForm = document.getElementById('registerForm');
+  if(regForm){
+    regForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      var val = function(id){
+        var el = document.getElementById(id);
+        return el && el.value.trim() ? el.value.trim() : '未填写';
+      };
+      var timeSlots = Array.from(document.querySelectorAll('input[name="timeslot"]:checked'))
+        .map(function(cb){ return cb.parentElement.textContent.trim(); });
+      var lines = [
+        '幼苗学园 网上报名 Online Registration',
+        '学生姓名：' + val('stuName'),
+        '性别：' + val('gender'),
+        '出生日期：' + val('dob'),
+        '2026年就读年级：' + val('grade'),
+        '手机号码：' + val('phone'),
+        '微信号：' + val('wechat'),
+        '就读学校：' + val('school'),
+        '电子邮箱：' + val('email'),
+        '课程选择：' + val('programme'),
+        '上课时间：' + (timeSlots.length ? timeSlots.join('；') : '未选择'),
+        '备注：' + val('remarks')
+      ];
+      var text = encodeURIComponent(lines.join('\n'));
+      window.open('https://wa.me/6581124622?text=' + text, '_blank');
+    });
   }
 </script>
