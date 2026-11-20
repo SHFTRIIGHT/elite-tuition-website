@@ -494,18 +494,21 @@
         <div class="table-scroll">
           <table>
             <thead>
-              <tr><th>班级</th><th>年级</th><th>上课时间</th></tr>
+              <tr><th>班级</th><th>年级</th><th>上课时间</th><th>授课老师</th></tr>
             </thead>
             <tbody>
-              <tr><td>K2 幼小衔接班</td><td>K2</td><td>星期日 13:30–15:30</td></tr>
-              <tr><td>小一高级华文</td><td>P1</td><td>星期日 16:00–18:00</td></tr>
-              <tr><td>小二高级华文</td><td>P2</td><td>星期六 16:00–18:00</td></tr>
-              <tr><td>小三高级华文</td><td>P3</td><td>星期六 13:30–15:30 / 星期日 16:00–18:00</td></tr>
-              <tr><td>小四高级华文 A / B / C</td><td>P4</td><td>星期日 09:30–11:30 / 13:30–15:30</td></tr>
-              <tr><td>小五高级华文 A / B</td><td>P5</td><td>星期六 09:30–11:30</td></tr>
-              <tr><td>小六备考班</td><td>P6</td><td>星期六 13:30–15:30</td></tr>
-              <tr><td>硬笔书法班</td><td>不限</td><td>星期日 12:30–14:00</td></tr>
-              <tr><td>华文美术创意班</td><td>不限</td><td>星期日 14:15–15:45</td></tr>
+              <tr><td>小一高级华文</td><td>P1</td><td>星期日 13:30–15:30</td><td>刘老师</td></tr>
+              <tr><td>小二高级华文</td><td>P2</td><td>星期日 16:00–18:00</td><td>刘老师</td></tr>
+              <tr><td>小二普通华文</td><td>P2</td><td>星期六 16:00–18:00</td><td>朱老师</td></tr>
+              <tr><td>小三高级华文 A班</td><td>P3</td><td>星期六 16:00–18:00</td><td>刘老师</td></tr>
+              <tr><td>小三高级华文 B班</td><td>P3</td><td>星期六 09:30–11:30</td><td>刘老师</td></tr>
+              <tr><td>小四高级华文</td><td>P4</td><td>星期六 13:30–15:30</td><td>刘老师</td></tr>
+              <tr><td>小五高级华文 A班</td><td>P5</td><td>星期日 09:30–11:30</td><td>刘老师</td></tr>
+              <tr><td>小五高级华文 B班</td><td>P5</td><td>星期六 13:30–15:30</td><td>陆老师</td></tr>
+              <tr><td>小五普通华文</td><td>P5</td><td>星期日 13:30–15:30</td><td>陆老师</td></tr>
+              <tr><td>小六高级华文 A班</td><td>P6</td><td>星期日 09:30–11:30</td><td>刘老师</td></tr>
+              <tr><td>小六高级华文 B班</td><td>P6</td><td>星期日 16:00–18:00</td><td>陆老师</td></tr>
+              <tr><td>小六普通华文</td><td>P6</td><td>星期六 16:00–18:00</td><td>陆老师</td></tr>
             </tbody>
           </table>
         </div>
@@ -682,19 +685,18 @@
             <div class="field full">
               <label>上课时间 Time Slot（可多选）</label>
               <div class="checkbox-group">
-                <label class="chip"><input type="checkbox" name="timeslot" value="k2">K2 幼小衔接班 · 周日 13:30–15:30</label>
-                <label class="chip"><input type="checkbox" name="timeslot" value="p1">小一高华 · 周日 16:00–18:00</label>
-                <label class="chip"><input type="checkbox" name="timeslot" value="p2">小二高华 · 周六 16:00–18:00</label>
-                <label class="chip"><input type="checkbox" name="timeslot" value="p3a">小三高华 · 周六 13:30–15:30</label>
-                <label class="chip"><input type="checkbox" name="timeslot" value="p3b">小三高华 · 周日 16:00–18:00</label>
-                <label class="chip"><input type="checkbox" name="timeslot" value="p4a">小四高华 A班 · 周日 09:30–11:30</label>
-                <label class="chip"><input type="checkbox" name="timeslot" value="p4b">小四高华 B班 · 周日 09:30–11:30</label>
-                <label class="chip"><input type="checkbox" name="timeslot" value="p4c">小四高华 C班 · 周日 13:30–15:30</label>
-                <label class="chip"><input type="checkbox" name="timeslot" value="p5a">小五高华 A班 · 周六 09:30–11:30</label>
-                <label class="chip"><input type="checkbox" name="timeslot" value="p5b">小五高华 B班 · 周六 09:30–11:30</label>
-                <label class="chip"><input type="checkbox" name="timeslot" value="p6">小六备考班 · 周六 13:30–15:30</label>
-                <label class="chip"><input type="checkbox" name="timeslot" value="calligraphy">硬笔书法班 · 周日 12:30–14:00</label>
-                <label class="chip"><input type="checkbox" name="timeslot" value="art">华文美术创意班 · 周日 14:15–15:45</label>
+                <label class="chip"><input type="checkbox" name="timeslot" value="p1">小一高华 · 周日 13:30–15:30</label>
+                <label class="chip"><input type="checkbox" name="timeslot" value="p2h">小二高华 · 周日 16:00–18:00</label>
+                <label class="chip"><input type="checkbox" name="timeslot" value="p2r">小二普华 · 周六 16:00–18:00</label>
+                <label class="chip"><input type="checkbox" name="timeslot" value="p3a">小三高华 A班 · 周六 16:00–18:00</label>
+                <label class="chip"><input type="checkbox" name="timeslot" value="p3b">小三高华 B班 · 周六 09:30–11:30</label>
+                <label class="chip"><input type="checkbox" name="timeslot" value="p4">小四高华 · 周六 13:30–15:30</label>
+                <label class="chip"><input type="checkbox" name="timeslot" value="p5a">小五高华 A班 · 周日 09:30–11:30</label>
+                <label class="chip"><input type="checkbox" name="timeslot" value="p5b">小五高华 B班 · 周六 13:30–15:30</label>
+                <label class="chip"><input type="checkbox" name="timeslot" value="p5r">小五普华 · 周日 13:30–15:30</label>
+                <label class="chip"><input type="checkbox" name="timeslot" value="p6a">小六高华 A班 · 周日 09:30–11:30</label>
+                <label class="chip"><input type="checkbox" name="timeslot" value="p6b">小六高华 B班 · 周日 16:00–18:00</label>
+                <label class="chip"><input type="checkbox" name="timeslot" value="p6r">小六普华 · 周六 16:00–18:00</label>
               </div>
             </div>
             <div class="field full">
